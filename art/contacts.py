@@ -1,7 +1,7 @@
 """Extract a numeric contact table for physics from the two road masks.
 
 Run after surfaces.py. No Blender, graphics context or framebuffer readback
-is needed. PNG rows start at the top, while the road uses bottom-up UVs.
+is needed. Image rows start at the top, while the road uses bottom-up UVs.
 """
 from pathlib import Path
 import numpy as np
@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1] / 'public'
 n = 128
 
 def sample(name, channels):
-    raw = np.asarray(Image.open(root / 'surface' / (name + '.png')))[::-1, :, channels]
+    raw = np.asarray(Image.open(root / 'surface' / (name + '.webp')))[::-1, :, channels]
     h, w, c = raw.shape
     assert h % n == w % n == 0
     cells = raw.reshape(n, h//n, n, w//n, c)

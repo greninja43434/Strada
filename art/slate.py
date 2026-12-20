@@ -68,7 +68,7 @@ def horizon(field):
     return cavity*.125
 def img(path,*channels):
     data=np.uint8(np.round(clamp(np.stack(channels,-1))*255))
-    Image.fromarray(data).save(path,compress_level=4)
+    Image.fromarray(data).save(path,format='WEBP',lossless=True,exact=True,quality=100,method=6)
 def make():
     X=x+.013*fbm(4,8,.561)+.00313*fbm(22,5,.654)
     Y=y+.015*fbm(3,8,.594)+.0023*fbm(19,5,.674)
@@ -108,11 +108,11 @@ def make():
     aux=.514+.177*hue+.076*chip+.048*grain-.244*split+.161*vein+.14*np.tanh(high)
     h+=.09*grain
     g1,g2=grad(h,.47)
-    img(OUT/'slate.png',g1,g2,neutral,aux)
+    img(OUT/'slate.webp',g1,g2,neutral,aux)
     # Quick orthographic inspection under a low warm key.
     p=(g1-.5)*2;q=(g2-.5)*2
     key=clamp(p*-.635+q*.705+.29*np.sqrt(clamp(1-p*p-q*q)))
     base=neutral*(.588+.63*key)
-    img(ROOT/'temp'/'slate.png',base*(.941+aux*.158),base*.978,base*(1.006-.131*aux))
+    img(ROOT/'temp'/'slate.webp',base*(.941+aux*.158),base*.978,base*(1.006-.131*aux))
     print('Packed',N,N,flush=True)
 if __name__=='__main__':make()
