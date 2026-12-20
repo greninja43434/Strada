@@ -23,8 +23,8 @@ c+=.13*max(0.,-y);gl_FragColor=vec4(c,1.);}
 s.add(env);new T.CubeCamera(.03,150,cube).update(r,s)
 s.remove(env)
 s.background=new T.Color(.17,.18,.19)
-const beads=await new T.TextureLoader().loadAsync('./surface/beads.png');beads.wrapS=beads.wrapT=T.RepeatWrapping
-const fields=await new T.TextureLoader().loadAsync('./surface/fields.png');fields.wrapS=fields.wrapT=T.RepeatWrapping
+const beads=await new T.TextureLoader().loadAsync('./surface/beads.webp');beads.wrapS=beads.wrapT=T.RepeatWrapping
+const fields=await new T.TextureLoader().loadAsync('./surface/fields.webp');fields.wrapS=fields.wrapT=T.RepeatWrapping
 const cm={fields:{value:fields},beads:{value:beads},probe:{value:cube.texture},dust:{value:1},damp:{value:1},rain:{value:0},tunnelHue:{value:new T.Vector3(1,.875,.782)},odometer:{value:0}}
 const lib=`
 const vec3 sun=vec3(-.74,.61,.279);

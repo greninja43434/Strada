@@ -20,7 +20,7 @@ def field(n):
 def blur(x,s):return gaussian_filter(x,s,mode='wrap')
 def save(img,n,loc='surface'):
     a=Image.fromarray(np.uint8(clamp(img)*255+.5))
-    a.save(ROOT/'public'/loc/(n+'.png'))
+    a.save(ROOT/'public'/loc/(n+'.webp'),format='WEBP',lossless=True,exact=True,quality=100,method=6)
 def main():
     gross=.33*field(9)+.23*field(21)+.126*field(58)
     m=np.zeros((N,N),np.float32)

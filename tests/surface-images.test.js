@@ -17,7 +17,7 @@ test('Phone profiles leave signs, paint, road texture and instrument art intact'
   assert.deepEqual(mipSize('villages.webp',3072,3072,true,8192),[1536,1536])
   assert.deepEqual(mipSize('aretes.webp',8192,768,false,8192),[8192,768])
   assert.deepEqual(mipSize('aretes.webp',8192,768,false,4096),[4096,384])
-  for(const name of ['beads.png','signs','cockpit','weather.png','botany.webp']){
+  for(const name of ['beads.webp','signs','cockpit','weather.webp','botany.webp']){
     assert.deepEqual(mipSize(name,1536,1536,true,8192),[1536,1536])
   }
 })

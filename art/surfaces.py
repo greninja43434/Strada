@@ -25,7 +25,7 @@ def grad(x,s):
     return .5+.5*p/np.sqrt(1+p*p+q*q),.5-.5*q/np.sqrt(1+p*p+q*q)
 def save(name,*channels):
     data=np.uint8(np.round(clamp(np.stack(channels,-1))*255))
-    Image.fromarray(data).save(ROOT/(name+'.png'),compress_level=4)
+    Image.fromarray(data).save(ROOT/(name+'.webp'),format='WEBP',lossless=True,exact=True,quality=100,method=6)
     print(name,data.shape,flush=True)
 def drops():
     field(1024)
